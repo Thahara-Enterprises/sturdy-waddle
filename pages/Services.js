@@ -15,124 +15,34 @@ import Link from 'next/link';
 export default function Services() {
   const services = [
     {
-      title: 'HVAC System Installation',
+      title: 'Bulk Orders Undertaken',
       image: Balcony,
       description:
-        'Installation of heating, cooling, and ventilation systems in residential, commercial, and industrial buildings.',
+        'We do orders for Marriage and other functions',
     },
     {
-      title: 'HVAC System Maintenance',
-      image: MEP,
-      description:
-        'Regular inspections, cleaning, and tune-ups to ensure the proper functioning and efficiency of HVAC systems.',
-    },
-    {
-      title: 'HVAC Repair Services',
+      title: 'Delivery',
       image: Balcony,
       description:
-        'Diagnosis and repair of issues with heating, cooling, and ventilation equipment.',
+        'Free delivery available for certain areas while for rest of the areas, delivery charges applies',
     },
     {
-      title: 'Air Conditioning Installation and Repair',
+      title: 'Custom Meals Available on request',
       image: Balcony,
       description:
-        'Installation and repair of air conditioning units and systems.',
+        'Need Custom meal as per your own taste bud? We accept order accordingly',
     },
     {
-      title: 'Heating System Installation and Repair',
+      title: 'Takeaway available',
       image: Balcony,
       description:
-        'Installation and repair of furnaces, boilers, heat pumps, and other heating equipment.',
+        'You can also take food from our doorstep',
     },
     {
-      title: 'Ventilation System Installation and Repair',
+      title: 'Halwa Hunt',
       image: Balcony,
       description:
-        'Installation and repair of ventilation systems, including ductwork, exhaust fans, and ventilation hoods.',
-    },
-    {
-      title: 'Indoor Air Quality (IAQ) Assessment and Improvement',
-      image: Balcony,
-      description:
-        'Evaluation of indoor air quality and implementation of solutions to improve air quality, such as air purifiers and filters.',
-    },
-    {
-      title: 'Duct Cleaning Services',
-      image: Balcony,
-      description:
-        'Cleaning and maintenance of HVAC ductwork to remove dust, debris, and allergens.',
-    },
-    {
-      title: 'Thermostat Installation and Programming',
-      image: Balcony,
-      description:
-        'Installation and setup of programmable thermostats for energy-efficient temperature control.',
-    },
-    {
-      title: 'Energy Audits and Efficiency Upgrades',
-      image: Balcony,
-      description:
-        'Evaluation of HVAC systems for energy efficiency and recommendation of upgrades to reduce energy consumption.',
-    },
-    {
-      title: 'Heat Exchanger Inspection and Repair',
-      image: Balcony,
-      description:
-        ' Inspection and repair of heat exchangers in furnaces and boilers.',
-    },
-    {
-      title: 'Refrigerant Leak Detection and Repair',
-      image: Balcony,
-      description:
-        'Detection and repair of refrigerant leaks in air conditioning and cooling systems.',
-    },
-    {
-      title: 'Air Balancing and Zoning',
-      image: Balcony,
-      description:
-        'Balancing airflow in HVAC systems to ensure even distribution of heating and cooling.',
-    },
-    {
-      title: 'Ductwork Design and Installation',
-      image: Balcony,
-      description:
-        ' Design and installation of ductwork systems for proper air distribution.',
-    },
-    {
-      title: 'Emergency HVAC Services',
-      image: Balcony,
-      description:
-        '24/7 emergency services for HVAC system breakdowns and urgent repairs.',
-    },
-    {
-      title: 'Geothermal HVAC Systems Installation and Service',
-      image: Balcony,
-      description:
-        'Installation and service of geothermal heating and cooling systems.',
-    },
-    {
-      title: 'Rooftop HVAC Unit Installation and Maintenance',
-      image: Balcony,
-      description:
-        ' Installation and maintenance of HVAC units mounted on rooftops.',
-    },
-    {
-      title: 'Humidification and Dehumidification Services',
-      image: Balcony,
-      description:
-        'Installation and maintenance of humidifiers and dehumidifiers to control indoor humidity levels.',
-    },
-    {
-      title: 'Air Balancing and Commissioning',
-      image: Balcony,
-      description:
-        'Ensuring that HVAC systems perform as intended through proper calibration and balancing.',
-    },
-    {
-      title: 'Energy-Efficient HVAC System Upgrades',
-      image: Balcony,
-      description:
-        ' Upgrading existing HVAC systems to more energy-efficient models and technologies.',
+        'Dear Halwa lovers, we make fresh homemade halwa customizable to your preferences - Beetroot, Bread, carrot, pumpkin and we also cater for bulk order.',
     },
   ];
   return (
