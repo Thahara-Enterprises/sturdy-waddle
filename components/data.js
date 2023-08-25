@@ -1,7 +1,4 @@
 import {
-  FaceSmileIcon,
-  ChartBarSquareIcon,
-  CursorArrowRaysIcon,
   DevicePhoneMobileIcon,
   AdjustmentsHorizontalIcon,
   SunIcon,
@@ -37,12 +34,12 @@ const benefitOne = {
     {
       title: 'Fresh Homemade Quality',
       desc: 'Feel the authenticity of South indian, North indian and Middle eastern food in our hands. Subscribe our Weekly/ Monthly plans now.',
-      icon: <FontAwesomeIcon icon="fa-solid fa-bowl-food" size="2x" />,
+      icon: <FontAwesomeIcon icon={faBowlFood} size="2x" />,
     },
     {
       title: 'Authentic Flavors',
       desc: 'Feel the authenticity of South indian, North indian and Middle eastern food in our hands. Subscribe our Weekly/ Monthly plans now.',
-      icon: <FontAwesomeIcon icon="fa-solid fa-bowl-food" />,
+      icon: <FontAwesomeIcon icon={faBowlFood} size="2x" />,
     },
     {
       title: 'Customization',
