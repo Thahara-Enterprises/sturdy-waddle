@@ -1,74 +1,131 @@
 import { google } from 'googleapis';
 const sheets = google.sheets('v4');
+import nodemailer from 'nodemailer';
 
 async function handler(req, res) {
   if (req.method === 'POST') {
     const scopes = ['https://www.googleapis.com/auth/spreadsheets'];
     const jwt = new google.auth.JWT(
-      process.env.EMIRATES_CAR_CLIENT_EMAIL,
+      process.env.DAILY_MEAL_CLIENT_EMAIL,
       null,
-      process.env.EMIRATES_CAR_FORMS_PRIVATE_KEY.replace(/\\n/g, '\n'),
+      process.env.DAILY_MEAL_PRIVATE_KEY.replace(/\\n/g, '\n'),
       scopes,
       null
     );
 
     const readData = await sheets.spreadsheets.values.get({
       auth: jwt,
-      spreadsheetId: process.env.EMIRATES_CAR_DATABASE_ID,
-      range: 'bulkorder'
+      spreadsheetId: process.env.DAILY_MEAL_DATABASE_ID,
+      range: 'subscription',
     });
-    console.log(readData);
-
+    console.log(readData.data.values);
     const today = new Date();
+
     const thisYear = today.getFullYear();
     const RefNo =
+      'BULK' +
       thisYear.toString().substring(2) +
       '000' +
       (readData.data.values.length + 1);
     const Timestamp = req.body.Timestamp;
     const name = req.body.name;
-    const brand = req.body.brand;
-    const contact = req.body.contact;
-    const description = 'Ref: ' + RefNo + '\n' + req.body.description;
+    const phone = req.body.phone;
     const email = req.body.email;
-    const WApp = null;
-    const SCnfD = null;
-    const Y = null;
-    const N = null;
-    const Q = null;
-    const Follow = null;
-    const S = null;
+    const locationOfEvent = req.body.locationOfEvent;
+    const noOfGuest = req.body.noOfGuest;
+    const dateOfEvent = req.body.dateOfEvent;
+
+    const date =
+      today.getFullYear() +
+      '-' +
+      (today.getMonth() + 1) +
+      '-' +
+      today.getDate();
+    const time =
+      today.getHours() + ':' + today.getMinutes() + ':' + today.getSeconds();
+    const dateTime = date + ' ' + time;
 
     const response = await sheets.spreadsheets.values.append({
-      spreadsheetId: process.env.EMIRATES_CAR_DATABASE_ID,
+      spreadsheetId: process.env.DAILY_MEAL_DATABASE_ID,
       range: 'bulkorder',
       valueInputOption: 'USER_ENTERED',
       auth: jwt,
       requestBody: {
         values: [
           [
-            Timestamp,
             RefNo,
+            name,
             email,
-            brand,
-            contact,
-            description,
-            WApp,
-            SCnfD,
-            Y,
-            N,
-            Q,
-            Follow,
-            S
-          ]
-        ]
-      }
+            phone,
+            noOfGuest,
+            dateOfEvent,
+            locationOfEvent,
+          ],
+        ],
+      },
     });
     const data = JSON.stringify(response);
+    const transporter = nodemailer.createTransport({
+      service: 'Gmail',
+      auth: {
+        user: 'jsafroze@gmail.com',
+        pass: process.env.PASS,
+      },
+    });
+
+    // Prepare email message
+    const mailOptions = {
+      from: 'jsafroze@gmail.com',
+      to: 'jsafroze@gmail.com',
+      subject: 'New Bulk Order Received',
+      text: `${
+        'Ticket: ' +
+        dateTime +
+        '\n' +
+        name +
+        '\n' +
+        email +
+        '\n' +
+        phone +
+        '\n' +
+        noOfGuest +
+        '\n' +
+        dateOfEvent +
+        '\n' +
+        locationOfEvent
+      }`,
+    };
+    const mailOpt = {
+      from: 'jsafroze@gmail.com',
+      to: `${email}`,
+      subject: 'Assafa Delicacy | Your Order is Confirmed',
+      text: `${
+        'Ticket: ' +
+        Date.now +
+        Timestamp +
+        '\n' +
+        name +
+        '\n' +
+        email +
+        '\n' +
+        phone +
+        '\n' +
+        '\n' +
+        noOfGuest +
+        '\n' +
+        dateOfEvent +
+        '\n' +
+        locationOfEvent
+      }`,
+    };
+
+    await transporter.sendMail(mailOptions);
+    await transporter.sendMail(mailOpt);
     res.status(201).json(data);
   } else {
     res.status(200).json({ message: 'error' });
   }
+  // Create a Nodemailer transporter
 }
 
 export default handler;

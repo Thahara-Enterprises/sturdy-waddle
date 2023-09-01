@@ -129,6 +129,40 @@ export default function MealSubscriptionOrder() {
               <option>Weekly</option>
             </select>
           </div>
+          <div className="mb-6">
+            <label
+              htmlFor="fromDate"
+              className="block text-gray-700 text-sm font-bold mb-2"
+            >
+              From
+            </label>
+            <input
+              type="date"
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline"
+              placeholder="Enter your Email Address"
+              id="fromDate"
+              name="fromDate"
+              value={formData.fromDate}
+              onChange={handleChange}
+            />
+          </div>
+          <div className="mb-6">
+            <label
+              htmlFor="toDate"
+              className="block text-gray-700 text-sm font-bold mb-2"
+            >
+              To
+            </label>
+            <input
+              type="date"
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline"
+              placeholder="Enter your Email Address"
+              id="toDate"
+              name="toDate"
+              value={formData.toDate}
+              onChange={handleChange}
+            />
+          </div>
           <button
             className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             type="submit"

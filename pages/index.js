@@ -5,12 +5,10 @@ import Hero from '../components/hero';
 import Navbar from '../components/navbar';
 import SectionTitle from '../components/sectionTitle';
 import Form from '../components/form';
-
 import Footer from '../components/footer';
 import Testimonials from '../components/testimonials';
 import Cta from '../components/cta';
 import Faq from '../components/faq';
-import Countup from '../components/pluscount';
 import Pricing from '../components/pricing';
 import Container from '../components/container';
 import { google } from 'googleapis';
@@ -20,7 +18,7 @@ import SignatureDish from '../components/signaturedish';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faHandshake } from '@fortawesome/free-solid-svg-icons';
 library.add(faHandshake);
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useRouter } from 'next/router';
 const sheets = google.sheets('v4');
 
 const Home = ({
@@ -33,6 +31,8 @@ const Home = ({
   lunchStatus,
   dinnerStatus,
 }) => {
+  const router = useRouter();
+  const { userId } = router.query;
   return (
     <div className="mx-5">
       <Head>
@@ -48,30 +48,18 @@ const Home = ({
       <SectionTitle
         pretitle="Our Signature Dish"
         title="Assafa Delicacy's Top Reviewed dishes."
-      >
-        This section is to highlight a promo or demo video of your product.
-        Analysts says a landing page with video has 3% more conversion rate. So,
-        don&apos;t forget to add one. Just like this.
-      </SectionTitle>
+      ></SectionTitle>
       <SignatureDish />
-
-      <SectionTitle
-        pretitle="Company LLC Benefits"
-        title="What make Assafa Delicacy to stand out in Market?"
-      >
-        Nextly is a free landing page & marketing website template for startups
-        and indie projects. Its built with Next.js & TailwindCSS. And its
-        completely open-source.
-      </SectionTitle>
-      <Bene />
 
       <SectionTitle
         pretitle="Today's Menu"
         title="Learn how to fullfil your needs"
       >
-        This section is to highlight a promo or demo video of your product.
-        Analysts says a landing page with video has 3% more conversion rate. So,
-        don&apos;t forget to add one. Just like this.
+        Submit the form by clicking on Order now button below and Get
+        confirmation Email . We undertake Lunch orders before 10 AM and Dinner
+        Orders Before 06:00 PM. Please be upon the time constraint. Else the
+        order will be delivered the day after or in any untime or it will never
+        be delivered based on circumstances.
       </SectionTitle>
       <Container>
         <div className="grid lg:grid-cols-2 sm:grid-cols-1 place-items-center items-center gap-2">
@@ -106,7 +94,7 @@ const Home = ({
               </span>
               <span className="text-accent font-bold text-lg">/ per BOX</span>
             </div>
-            <Link href="/daily-menu-order">
+            <Link href="/todays-lunch-order">
               <button className="bg-complementary text-white font-semibold py-2 px-4 rounded-full mt-6">
                 Order Now
               </button>
@@ -120,9 +108,9 @@ const Home = ({
             </div>
 
             <div className="mb-4">
-              <p className="text-2xl sm:text-lg xs:text-lg font-bold text-primary tracking-wider mb-2 uppercase">
+              <div className="text-2xl sm:text-lg xs:text-lg font-bold text-primary tracking-wider mb-2 uppercase">
                 Today&apos;s Dinner Menu
-              </p>
+              </div>
               <div className="text-sm">
                 {dinnerStatus === `Order Undertaken` ? (
                   <span className="text-green-500">
@@ -144,7 +132,7 @@ const Home = ({
               </span>
               <span className="text-accent font-bold text-lg">/ per BOX</span>
             </div>
-            <Link href="/daily-menu-order">
+            <Link href="/todays-dinner-order">
               <button className="bg-complementary text-white font-semibold py-2 px-4 rounded-full mt-6">
                 Order Now
               </button>
@@ -152,11 +140,33 @@ const Home = ({
           </div>
         </div>
       </Container>
-      <FontAwesomeIcon
-        icon="fa-solid faHandshake"
-        size="lg"
-        className="text-complementary"
-      />
+      <SectionTitle
+        pretitle="Assafa Cloud Kitchen Benefits"
+        title="What make Assafa Delicacy to stand out in Market?"
+      >
+        The food we make at Assafa Delicacy is always delicious and loved by
+        Many people. Visit our instagram Review page to see all the reviews. We
+        have been doing it for 20 years as a bulk order yearly and have started
+        to do it on daily basis as we have always been passion about cooking.
+        Are you a great cook and has the same zeal and passion as well, then
+        join our network by submitting Our{' '}
+        <nobr
+          dangerouslySetInnerHTML={{
+            __html: '&ldquo;Become a Partner&rdquo;',
+          }}
+        />
+        form below.
+      </SectionTitle>
+      <Bene />
+      <SectionTitle
+        pretitle="Subscription Plan Pricing"
+        title="Prices That Delight, Every Bite"
+      >
+        Delivery Free for 5km around Our cloud Kitchen. Charges applies for the
+        rest of the area based on number of Boxes or orders and kilometers.
+      </SectionTitle>
+      <Pricing />
+
       <SectionTitle
         pretitle="Become a Partner"
         title="A form to fullfil your passion and dreams"
@@ -165,30 +175,16 @@ const Home = ({
         here.
       </SectionTitle>
       <Form id="requestquote" />
-      <SectionTitle
-        pretitle="Subscription Plan Pricing"
-        title="Prices That Delight, Every Bite"
-      >
-        Delivery Free for 8km around Our cloud Kitchen.
-      </SectionTitle>
-      <Pricing id="subscription" />
-      <SectionTitle
-        pretitle="Halwa Hunt"
-        title="A bite of halwa is a taste of comfort and tradition."
-      >
-        Dear Halwa lovers, we make fresh homemade halwa customizable to your
-        preferences - Beetroot, Bread, carrot, pumpkin and we also cater for
-        bulk order.
-      </SectionTitle>
-      <div className=" bg-secondary2 pb-10 shadow-md text-center">
+
+      <div className=" bg-secondary pb-10 shadow-md text-center rounded-3xl">
         <SectionTitle
           pretitle="Halwa Corner"
           title="A bite of halwa is a taste of comfort and tradition."
         >
-          <div className="text-secondary font-sans font-bold">
+          <div className="text-white font-sans font-bold">
             Dear Halwa lovers, we make fresh homemade halwa customizable to your
-            preferences - Beetroot, Bread, carrot, pumpkin and we also cater for
-            bulk order.
+            preferences - Beetroot, Bread, carrot, pumpkin etc and we also cater
+            for bulk order.
           </div>
         </SectionTitle>
         <Link
@@ -216,7 +212,6 @@ const Home = ({
         Analysts says a landing page with video has 3% more conversion rate. So,
         don&apos;t forget to add one. Just like this.
       </SectionTitle>
-      <Countup />
       <Cta />
       <Footer />
     </div>
