@@ -7,9 +7,18 @@ import SectionTitle from "../components/sectionTitle"
 import Link from "next/link"
 import PricingCard from "../components/pricing"
 import Cta from "../components/cta"
-import RamadanMeal from "../public/img/ramadanmeal.jpeg"
-import Image from "next/image"
+
+function getTodaysMonth() {
+  const months = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const today = new Date();
+  return months[today.getMonth()];
+}
 export default function MealSubscription() {
+  const currentMonth = getTodaysMonth();
+
   return (
     <div>
       <Head>
@@ -27,13 +36,13 @@ export default function MealSubscription() {
 
       <Container>
         <h1 className='sm:text-xl text-center font-bold leading-snug tracking-tight text-complementary lg:text-4xl lg:leading-tight dark:text-white'>
-          August Meal Plan Subscription - Monthly, Weekly, Daily plan in Chennai
+          {currentMonth} Meal Plan Subscription - Monthly, Weekly, Daily plan in Chennai
         </h1>
 
         <SectionTitle
           id='7daymeal'
           pretitle=' Meal Plan subscription menus'
-          title='August meal subscription Menu'
+          title={`${currentMonth} meal subscription Menu`}
         ></SectionTitle>
 
         <div className='lg:mx-40 grid lg:grid-cols-2 sm:grid-cols-1 xs:grid-cols-1 gap-6 lg:p-6 md:p-2 sm:p-2 xs:p-2 rounded-md '>

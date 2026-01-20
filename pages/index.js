@@ -224,10 +224,10 @@ const Home = ({
         Pattinambakkam, Mirsahibpet, Nandanam, Adyar, Santhome, Balagi nagar,
         Pattinapakkam, DR Mgr Janaki college, Alwarpet, Valleeswaran thottam,
         Chepauk, Gopalapuram, Anna salai, City center, Kailasapuram mylapore,
-        Abhiramapuram, Teynapet, Ice house, Krishnampet, Vadapalani, T nagar,
+        Abhiramapuram, Teynapet, Ice house, Krishnampet, T nagar,
         chepauk, velachery, sholinganalur, nungambakkam, villivakkam,
-        ayanavaram, anna nagar, gopalapuram, thoraipakkam, tambaram, pallavaram,
-        pammal,chrompet, perungalathur.
+        ayanavaram, anna nagar, gopalapuram
+
         <iframe
           src="https://www.google.com/maps/d/embed?mid=1gBGVRr6YtG2monnRbwlH4FTUG355Ypk&ehbc=2E312F"
           width="640"

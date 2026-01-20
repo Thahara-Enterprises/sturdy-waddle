@@ -52,7 +52,7 @@ const Hero = () => {
         <div className="flex items-center w-full lg:w-1/2">
           <div className="max-w-2xl mb-8">
             <h6 className="mt-3 text-3xl font-bold leading-snug tracking-tight text-primary  lg:leading-tight lg:text-4xl dark:text-white">
-              Who Are We
+              About Us
             </h6>
             <div className="text-lg font-bold tracking-wider text-complementary uppercase">
               Find us where Cooking with Passion and Love met an Unexpected
