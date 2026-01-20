@@ -51,7 +51,7 @@ export default function ShortsGallery() {
         video.play()
       }
     }
-  }, [currentIndex]) // Re-run when the index changes
+  }, [currentIndex, isVideo])
 
   return (
     <div className='relative min-h-screen flex flex-col items-center'>
