@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Morning Slot",
+    "slot_date": "2026-06-15",
+    "start_time": "07:00",
+    "end_time": "09:00",
+    "max_orders": 20,
+    "booked_count": 0,
+    "is_active": true
+  },
+  {
+    "label": "Evening Slot",
+    "slot_date": "2026-06-15",
+    "start_time": "19:00",
+    "end_time": "21:00",
+    "max_orders": 20,
+    "booked_count": 0,
+    "is_active": true
+  }
+]

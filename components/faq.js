@@ -1,102 +1,126 @@
+'use client';
+
 import React from 'react';
+import Link from 'next/link';
 import Container from './container';
 import { Disclosure } from '@headlessui/react';
 import { ChevronUpIcon } from '@heroicons/react/24/solid';
 
-const Faq = () => {
-  return (
-    <Container className="!p-0">
-      <div className="w-full max-w-2xl p-2 mx-auto rounded-2xl">
-        {faqdata.map((item, index) => (
-          <div key={item.question} className="mb-5">
-            <Disclosure>
-              {({ open }) => (
-                <>
-                  <Disclosure.Button className="flex items-center justify-between w-full px-4 py-4 text-lg text-left text-gray-800 rounded-lg bg-gray-50 hover:bg-gray-100 focus:outline-none focus-visible:ring focus-visible:ring-indigo-100 focus-visible:ring-opacity-75 dark:bg-trueGray-800 dark:text-gray-200">
-                    <span>{item.question}</span>
-                    <ChevronUpIcon
-                      className={`${
-                        open ? 'transform rotate-180' : ''
-                      } w-5 h-5 text-indigo-500`}
-                    />
-                  </Disclosure.Button>
-                  <Disclosure.Panel className="px-4 pt-4 pb-2 text-gray-500 dark:text-gray-300">
-                    {item.answer}
-                  </Disclosure.Panel>
-                </>
-              )}
-            </Disclosure>
-          </div>
-        ))}
-      </div>
-    </Container>
-  );
-};
-
-const faqdata = [
+const FAQ_ITEMS = [
   {
     question: 'What is a Homemade Food Cloud Kitchen?',
-    answer: 'It is a kitchen unlike restaurant kitchen where the food tastes only like home made food. It has takeaway options and online order options.',
+    answer:
+      'It is a kitchen unlike a typical restaurant kitchen—food is prepared with homemade care, authentic flavors, and takeaway or online delivery options.',
   },
   {
     question: 'How Does Ordering Work?',
-    answer: 'You order the meal by submitting the form and you will get a confirmation mail and whatsapp message and meal is either delivered to you or you takeaway is available based on your preferences',
+    answer:
+      'Place your request via our meal form or inquiry modal, receive confirmation details, and get doorstep delivery or takeaway depending on your preference.',
+    linkLabel: 'Open Meal Subscription',
+    linkHref: '/meal-subscription',
   },
   {
     question: 'Is Your Food Prepared Fresh?',
     answer:
-      "Yes, we start to prepare only when order is placed. Literally means the food is made just for you.",
+      'Yes, meals are prepared fresh rather than sitting on a buffet counter—meaning your order is cooked with care for your meal window.',
   },
   {
     question: 'Are Special Dietary Requirements Accommodated?',
     answer:
-      "70% of our dinner menu are mostly keto friendly.",
+      'No, We will bring dietician-approved food in near future.',
   },
   {
-    question: 'Are there a Delivery and Pickup Options?',
+    question: 'Are There Delivery and Pickup Options?',
     answer:
-      "Delivery is free around 5 km radius from cloud kitchen and rest of the place delivery charges may range from Rs 40 to Rs 100",
+      'Delivery is free within 5 km of our cloud kitchen (and per 2 parcels), with Porter-based charges applying for other Chennai locations.',
   },
   {
     question: 'How Soon Can I Get My Order?',
     answer:
-      "We always make sure that orders are delivered on time.",
-  },
-  {
-    question: 'Can I Customize My Order?',
-    answer:
-      "You cannot customize daily based order. But yes you can customize if you are meal plan subscriber.",
+      'Orders are scheduled around our daily kitchen cutoffs—10:00 AM for lunch and 6:00 PM for dinner—so meals arrive hot and on time.',
+    linkLabel: "Check Today's Hot Meal",
+    linkHref: '/todays-menu-update',
   },
   {
     question: 'What Payment Methods Are Accepted?',
     answer:
-      "We accept GPay, PhonePe, Stripe pay",
+      'We support UPI apps such as GPay and PhonePe as well as online card/Stripe payments.',
   },
   {
     question: 'Can I Cancel or Modify an Order?',
     answer:
-      "Yes you can cancel before the time constraints.",
+      'Yes, changes or cancellations are accepted before the applicable daily meal cutoff window.',
   },
   {
     question: 'Do You Offer Subscription Plans?',
     answer:
-      "Yes we give weekly and monthly subscription plans",
+      'Yes, we offer daily, weekly, and monthly homemade meal plans as well as corporate team meals.',
+    linkLabel: 'View Meal Plans',
+    linkHref: '/meal-subscription',
   },
   {
     question: 'How Do I Contact Customer Support?',
     answer:
-      "Submit the form or Online chat or Call 9600052742 ",
+      'You can submit an inquiry on our site, use live chat, or call us directly at 9600052742.',
   },
   {
     question: 'Do You Have Reviews or Testimonials?',
     answer:
-      "Yes, Checkout the testimonials in our website or in our instagram Highlights",
+      'Yes—check the customer testimonials above or browse highlights on our Instagram page.',
   },
   {
     question: 'How Can I Partner with Your Cloud Kitchen?',
     answer:
-      "By submitting your details on our 'become a partner' page, you get a confirmation message stating that you are a partner",
+      'Submit your cooking experience, specialties, and availability on our Become a Chef / Partner section to connect with our team.',
+    linkLabel: 'Become a Chef',
+    linkHref: '/become-a-chef',
   },
 ];
 
-export default Faq;
+export default function Faq() {
+  return (
+    <Container className="!p-0">
+      <div className="mx-auto w-full max-w-3xl space-y-3.5 px-4 sm:px-6">
+        {FAQ_ITEMS.map((item) => (
+          <Disclosure key={item.question}>
+            {({ open }) => (
+              <div
+                className={`overflow-hidden rounded-2xl border transition ${open
+                  ? 'border-darkcoral/35 bg-white shadow-md'
+                  : 'border-white/80 bg-white/90 shadow-xs hover:bg-white'
+                  }`}
+              >
+                <Disclosure.Button className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-decorativecoral/40 sm:px-6 sm:py-4.5 sm:text-base">
+                  <span>{item.question}</span>
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${open
+                      ? 'bg-darkcoral text-warmcream'
+                      : 'bg-blushtint text-darkcoral'
+                      }`}
+                  >
+                    <ChevronUpIcon
+                      className={`h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''
+                        }`}
+                    />
+                  </span>
+                </Disclosure.Button>
+
+                <Disclosure.Panel className="border-t border-blushtint/70 bg-warmcream/45 px-5 pt-3.5 pb-4.5 text-xs leading-relaxed text-forestgreen sm:px-6 sm:text-sm">
+                  <p>{item.answer}</p>
+                  {item.linkHref && item.linkLabel && (
+                    <Link
+                      href={item.linkHref}
+                      className="mt-2.5 inline-flex items-center text-xs font-bold text-darkcoral underline decoration-decorativecoral/60 underline-offset-4 hover:text-decorativecoral sm:text-sm"
+                    >
+                      {item.linkLabel} →
+                    </Link>
+                  )}
+                </Disclosure.Panel>
+              </div>
+            )}
+          </Disclosure>
+        ))}
+      </div>
+    </Container>
+  );
+}

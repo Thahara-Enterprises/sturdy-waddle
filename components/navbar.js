@@ -1,135 +1,163 @@
-import Link from 'next/link';
-import ThemeChanger from './DarkSwitch';
-import Image from 'next/image';
-import { Disclosure } from '@headlessui/react';
-import Favicon from '../public/img/logo512.png';
+"use client";
 
-const Navbar = () => {
-  const navigation = [
-    {
-      item: 'Home',
-      href: '/',
-    },
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Disclosure } from "@headlessui/react";
+import Favicon from "../public/img/logo512.png";
 
-    {
-      item: 'Halwa corner',
-      href: '/halwa-corner',
-    },
-    {
-      item: 'Party Orders',
-      href: '/party-order',
-    },
-    {
-      item: 'Become a chef',
-      href: '/become-a-chef',
-    },
-  ];
+const NAVIGATION = [
+  { item: "Home", href: "/" },
+  { item: "Halwa Corner", href: "/halwa-corner" },
+  { item: "Party Orders", href: "/party-order" },
+  { item: "Become a Chef", href: "/become-a-chef" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
 
   return (
-    <div className="w-full">
-      <nav className="relative flex flex-wrap items-center justify-between lg:justify-between">
-        {/* Logo  */}
-        <Disclosure>
-          {({ open }) => (
-            <>
-              <div className="flex flex-wrap items-center justify-between w-full lg:w-auto">
-                <Link href="/">
-                  <Image
-                    src={Favicon}
-                    alt="home food delivery chennai"
-                    width="80"
-                    height="80"
-                  />
+    <header className="sticky top-0 z-40 w-full border-b border-sagegreen/30 bg-sagegreen/20 backdrop-blur-md">
+      <Disclosure
+        as="nav"
+        aria-label="Main navigation"
+        className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8"
+      >
+        {({ open, close }) => (
+          <>
+            <div className="flex h-18 items-center justify-between gap-4">
+              {/* Brand Logo */}
+              <Link
+                href="/"
+                className="group flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-darkcoral"
+              >
+                <Image
+                  src={Favicon}
+                  alt="Assafa Delicacy homemade food delivery Chennai"
+                  width={52}
+                  height={52}
+                  className="h-11 w-11 rounded-full border-2 border-warmcream object-cover shadow-sm transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
+                  priority
+                />
+                <span className="font-sans text-sm font-bold tracking-tight text-black sm:text-base">
+                  Assafa Delicacy
+                </span>
+              </Link>
+
+              {/* Desktop Navigation Links */}
+              <ul className="hidden items-center gap-1 lg:flex xl:gap-1.5">
+                {NAVIGATION.map((nav) => {
+                  const isActive = pathname === nav.href;
+                  return (
+                    <li key={nav.href}>
+                      <Link
+                        href={nav.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-darkcoral xl:px-4 ${isActive
+                          ? "bg-warmcream text-darkcoral shadow-xs"
+                          : "text-black text-shadow-warmcream hover:bg-warmcream/60 hover:text-charcoal"
+                          }`}
+                      >
+                        {nav.item}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Desktop Primary Meal Actions */}
+              <div className="hidden items-center gap-2.5 lg:flex">
+                <Link
+                  href="/todays-menu-update"
+                  className="inline-flex items-center rounded-full border border-charcoal/15 bg-warmcream px-4 py-2 text-xs font-bold tracking-wide text-charcoal shadow-xs transition hover:bg-blushtint xl:text-sm"
+                >
+                  Today&apos;s Hot Meal
                 </Link>
 
+                <Link
+                  href="/meal-subscription"
+                  className="inline-flex items-center rounded-full bg-darkcoral px-4 py-2 text-xs font-bold tracking-wide text-warmcream shadow-sm transition hover:bg-decorativecoral xl:px-5 xl:text-sm"
+                >
+                  Meal Subscription
+                </Link>
+              </div>
+
+              {/* Mobile Menu Button */}
+              <div className="flex items-center lg:hidden">
                 <Disclosure.Button
                   aria-label="Toggle Menu"
-                  className="px-2 py-1 ml-auto text-accent rounded-md lg:hidden hover:underline hover:text-primary focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:text-gray-300 dark:focus:bg-trueGray-700"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-warmcream/90 text-charcoal shadow-2xs transition hover:bg-warmcream focus:outline-none focus-visible:ring-2 focus-visible:ring-darkcoral"
                 >
                   <svg
-                    className="w-6 h-6 fill-current"
+                    className="h-5 w-5"
                     xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
                     viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2.2}
                   >
-                    {open && (
+                    {open ? (
                       <path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M18.278 16.864a1 1 0 0 1-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 0 1-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 0 1 1.414-1.414l4.829 4.828 4.828-4.828a1 1 0 1 1 1.414 1.414l-4.828 4.829 4.828 4.828z"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
                       />
-                    )}
-                    {!open && (
+                    ) : (
                       <path
-                        fillRule="evenodd"
-                        d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16"
                       />
                     )}
                   </svg>
                 </Disclosure.Button>
-
-                <Disclosure.Panel className="flex flex-wrap w-full my-5 lg:hidden">
-                  <>
-                    {navigation.map((i) => (
-                      <Link
-                        key={i.item}
-                        href={i.href}
-                        className="w-full px-4 py-2 -ml-4 text-accent rounded-md dark:text-gray-300 hover:text-primary hover:underline focus:text-indigo-500 focus:bg-indigo-100 dark:focus:bg-gray-800 focus:outline-none"
-                      >
-                        {i.item}
-                      </Link>
-                    ))}
-                    <Link
-                      href="#requestquote"
-                      className="w-full px-6 py-2 mt-3 text-center text-white bg-indigo-600 rounded-md lg:ml-5"
-                    >
-                      Today&apos;s Hot Meal
-                    </Link>
-                    <Link
-                      href="#requestquote"
-                      className="w-full px-6 py-2 mt-3 text-center text-white bg-indigo-600 rounded-md lg:ml-5"
-                    >
-                      Meal Subscription
-                    </Link>
-                  </>
-                </Disclosure.Panel>
               </div>
-            </>
-          )}
-        </Disclosure>
+            </div>
 
-        {/* menu  */}
-        <div className="hidden text-center lg:flex lg:items-center">
-          <ul className="items-center justify-end flex-1 pt-6 list-none lg:pt-0 lg:flex">
-            {navigation.map((menu, index) => (
-              <li className="mr-3 nav__item" key={index}>
-                <Link
-                  href={menu.href}
-                  className="inline-block px-4 py-2 text-lg font-normal text-accent no-underline rounded-md dark:text-gray-200 hover:text-primary hover:underline focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800"
-                >
-                  {menu.item}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+            {/* Mobile Dropdown Panel */}
+            <Disclosure.Panel className="border-t border-charcoal/10 pt-3 pb-5 lg:hidden">
+              <div className="flex flex-col gap-1 rounded-2xl border border-blushtint bg-warmcream p-3 shadow-md">
+                {NAVIGATION.map((nav) => {
+                  const isActive = pathname === nav.href;
+                  return (
+                    <Link
+                      key={nav.href}
+                      href={nav.href}
+                      onClick={() => close()}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${isActive
+                        ? "bg-blushtint text-darkcoral"
+                        : "text-charcoal hover:bg-blushtint/50"
+                        }`}
+                    >
+                      {nav.item}
+                    </Link>
+                  );
+                })}
 
-        <div className="hidden mr-3 space-x-4 lg:flex nav__item">
-          <Link
-            href="/todays-menu-update"
-            className="px-6 py-2 text-white bg-accent rounded-md md:ml-5"
-          >
-            Today&apos;s Hot Meal
-          </Link>
-          <Link
-            href="/meal-subscription"
-            className="px-6 py-2 text-white bg-accent rounded-md md:ml-5"
-          >
-            Meal Subscription
-          </Link>
-        </div>
-      </nav>
-    </div>
+                <div className="my-2 border-t border-charcoal/10" />
+
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href="/todays-menu-update"
+                    onClick={() => close()}
+                    className="w-full rounded-full border border-darkcoral/30 bg-blushtint px-5 py-2.5 text-center text-sm font-bold text-darkcoral transition hover:bg-blushtint/80"
+                  >
+                    Today&apos;s Hot Meal
+                  </Link>
+                  <Link
+                    href="/meal-subscription"
+                    onClick={() => close()}
+                    className="w-full rounded-full bg-darkcoral px-5 py-2.5 text-center text-sm font-bold text-warmcream shadow-xs transition hover:bg-decorativecoral"
+                  >
+                    Meal Subscription
+                  </Link>
+                </div>
+              </div>
+            </Disclosure.Panel>
+          </>
+        )}
+      </Disclosure>
+    </header>
   );
-};
-
-export default Navbar;
+}

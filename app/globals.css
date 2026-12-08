@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+    --breakpoint-*: initial;
+    /* Very small mobile devices (220px and above) */
+    --breakpoint-s: 220px;
+    /* Small mobile devices (320px and above) */
+    --breakpoint-xs: 320px;
+    /* Large mobile devices / small tablets (414px and above) */
+    --breakpoint-xxs: 414px;
+    /* Tablets and small laptops (640px and above) */
+    --breakpoint-sm: 640px;
+    /* Tablets / landscape devices (768px and above) */
+    --breakpoint-md: 768px;
+    /* Laptops and desktop screens (1024px and above) */
+    --breakpoint-lg: 1024px;
+    /* Standard desktop and laptops (1280px and above) */
+    --breakpoint-xl: 1280px;
+    /* Large desktop / wide monitors (1536px and above) */
+    --breakpoint-xxl: 1536px;
+    /* PRIMARY COLOR
+       Use for: Primary CTA buttons, important links,
+       active states, and key highlights.
+    */
+    --color-darkcoral: #C24545;
+    /* DECORATIVE COLOR
+       Use for: Hover states, decorative elements,
+       secondary highlights, and visual emphasis.
+    */
+    --color-decorativecoral: #E27D7D;
+    /* SAGE GREEN
+       Use for: Success messages, positive indicators,
+       icons, and subtle secondary accents.
+    */
+    --color-sagegreen: #8FB682;
+    /* FOREST GREEN / NEUTRAL ACCENT
+       Use for: Subtle headings, muted icons,
+       secondary text, and footer backgrounds.
+       Note: Current value is grey, not green.
+    */
+    --color-forestgreen: #6a6a6a;
+    /* MAIN BACKGROUND
+       Use for: Page backgrounds, cards, and content sections.
+    */
+    --color-warmcream: #FFF9F5;
+    /* SOFT CORAL BACKGROUND
+       Use for: Highlighted sections, promotional boxes,
+       testimonials, and soft background accents.
+    */
+    --color-blushtint: #FBEAEA;
+    /* CHARCOAL
+       Use for: Body text, headings, navigation,
+       and important readable content.
+    */
+    --color-charcoal: #3A3A3A;
+    /* Dynamic background from CSS variable */
+    --color-background: var(--background);
+
+    /* Dynamic foreground/text from CSS variable */
+    --color-foreground: var(--foreground);
+    /* Main font for headings, paragraphs, buttons */
+    --font-sans: var(--font-geist-sans);
+    /* Monospace font for code, technical data */
+    --font-mono: var(--font-geist-mono);
+}
+
+@keyframes bounceSwap {
+    0% {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translateY(-2px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.bounce-swap {
+    animation: bounceSwap 0.5s ease;
+    display: inline-block;
+}
+
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    /* Updated to use your theme font */
+}

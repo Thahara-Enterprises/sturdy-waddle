@@ -1,171 +1,91 @@
-import Link from "next/link"
-import Image from "next/image"
-import React from "react"
-import Logo from "../public/img/logo192.png"
+import Link from "next/link";
 
 export default function Footer() {
-  const navigation = [
-    {
-      item: "Home",
-      href: "/",
-    },
-    {
-      item: "Meal Subscription",
-      href: "/meal-subscription",
-    },
-    {
-      item: "Halwa corner",
-      href: "/halwa-corner",
-    },
-    {
-      item: "Party Orders",
-      href: "/party-order",
-    },
-    {
-      item: "Become a chef",
-      href: "/become-a-chef",
-    },
-  ]
   return (
-    <div>
-      <div className=' bg-secondary p-5'>
-        <div className='grid max-w-screen-xl grid-cols-1 gap-10 pt-10 mx-auto mt-5 border-t border-gray-100 dark:border-trueGray-700 lg:grid-cols-5'>
-          <div className='lg:col-span-2'>
-            <div>
-              <Link
-                href='/'
-                className='flex items-center space-x-2 text-2xl font-medium text-accent dark:text-gray-100'
-              >
-                {" "}
-                <Image src={Logo} alt='homemade food' width='75' height='75' />
-                <span>Assafa Delicacy</span>
-              </Link>
-            </div>
-
-            <div className='max-w-md mt-4 text-gray-500 dark:text-gray-400'>
-              Fresh Homemade meals /Meals subscription (Monthly, weekly, Daily)
-              /Party Orders /Fresh Halwa = Assafa delicacy
-            </div>
-            <div className='text-sm py-4 font-bold tracking-wider text-indigo-600 uppercase'>
-              Follow US
-            </div>
-            <div className='flex mt-5 space-x-5 text-gray-400 dark:text-gray-500'>
-              <a
-                href='https://twitter.com/assafadelicacy'
-                target='_blank'
-                rel='noopener'
-              >
-                <span className='sr-only'>Twitter</span>
-                <Twitter />
-              </a>
-              <a href='https://facebook.com/' target='_blank' rel='noopener'>
-                <span className='sr-only'>Facebook</span>
-                <Facebook />
-              </a>
-              <a
-                href='https://instagram.com/assafa_cloud_kitchen_homefood'
-                target='_blank'
-                rel='noopener'
-              >
-                <span className='sr-only'>Instagram</span>
-                <Instagram />
-              </a>
-              <a href='https://linkedin.com/' target='_blank' rel='noopener'>
-                <span className='sr-only'>Linkedin</span>
-                <Linkedin />
-              </a>
-            </div>
-          </div>
-
+    <footer className="bg-[#1C1C1C] text-gray-300 mt-16">
+      <div className="container mx-auto px-6 xl:px-0 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Brand */}
           <div>
-            <p className='text-sm py-4 font-bold tracking-wider text-indigo-600 uppercase'>
-              QUICK LINKS
+            <h3 className="text-white font-bold text-lg font-serif mb-3">
+              🍽️ Homemade with Love
+            </h3>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Freshly made food delivered to your door in Chennai.
+              No preservatives. No shortcuts. Just home cooking.
             </p>
-            <div className='flex flex-wrap w-full -mt-2 -ml-3 lg:ml-0'>
-              {navigation.map((i, index) => (
-                <Link
-                  key={index}
-                  href={i.href}
-                  className='w-full px-4 py-2 text-gray-500 rounded-md dark:text-gray-300 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-trueGray-700'
-                >
-                  {i.item}
-                </Link>
-              ))}
-            </div>
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/919600052742"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-4 text-sm text-green-400 hover:text-green-300 transition-colors"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.526 5.845L0 24l6.335-1.502A11.956 11.956 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.371l-.36-.214-3.727.883.936-3.618-.235-.372A9.818 9.818 0 1 1 12 21.818z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
           </div>
+
+          {/* Quick links */}
           <div>
-            <div className='flex mt-5 space-x-5 text-gray-400 dark:text-gray-500'>
-              <ul>
-                <li>Chennai, Tamil nadu</li>
-                <li>Phone: +91 9600052742</li>
-                <li>Email: assafadelicacy@gmail.com</li>
-                <li>Office Time: 9 a.m.- 6 p.m.</li>
-                <li>
-                  <iframe
-                    src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d523272.2925593702!2d79.86915641841026!3d13.055218544789437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu%2C%20India!5e0!3m2!1sen!2sae!4v1696229259264!5m2!1sen!2sae'
-                    width='250'
-                    height='180'
-                    allowFullScreen='no'
-                    loading='lazy'
-                    referrerPolicy='no-referrer-when-downgrade'
-                  ></iframe>
+            <h4 className="text-white font-semibold text-sm uppercase tracking-widest mb-4">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 text-sm">
+              {[
+                { label: "Halwa Corner", href: "/halwa-corner" },
+                { label: "Party Orders", href: "/party-order" },
+                { label: "Today's Hot Meal", href: "/todays-menu-update" },
+                { label: "Meal Subscription", href: "/meal-subscription" },
+                { label: "Become a Chef", href: "/become-a-chef" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-gray-400 hover:text-white transition-colors"
+                  >
+                    {l.label}
+                  </Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </div>
+
+          {/* Delivery info */}
+          <div>
+            <h4 className="text-white font-semibold text-sm uppercase tracking-widest mb-4">
+              Delivery Info
+            </h4>
+            <ul className="space-y-3 text-sm text-gray-400">
+              <li className="flex gap-2">
+                <span>🍽️</span>
+                <span>Fresh cooked: Mandaveli, Alwarpet, Santhome & nearby areas</span>
+              </li>
+              <li className="flex gap-2">
+                <span>📦</span>
+                <span>Spices & health mix: All Tamil Nadu</span>
+              </li>
+              <li className="flex gap-2">
+                <span>⏰</span>
+                <span>Order 2 days in advance for fresh cooked items</span>
+              </li>
+              <li className="flex gap-2">
+                <span>🚚</span>
+                <span>Dry goods delivered within 8 days</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className='text-sm my-5 text-center text-gray-600 dark:text-gray-400'>
-          Copyright © {new Date().getFullYear()}.
+        {/* Bottom bar */}
+        <div className="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+          <p>© {new Date().getFullYear()} Homemade with Love. All rights reserved.</p>
+          <p>Made with ❤️ in Mylapore, Chennai</p>
         </div>
       </div>
-    </div>
-  )
+    </footer>
+  );
 }
-
-const Twitter = ({ size = 24 }) => (
-  <svg
-    xmlns='http://www.w3.org/2000/svg'
-    width={size}
-    height={size}
-    viewBox='0 0 24 24'
-    fill='currentColor'
-  >
-    <path d='M24 4.37a9.6 9.6 0 0 1-2.83.8 5.04 5.04 0 0 0 2.17-2.8c-.95.58-2 1-3.13 1.22A4.86 4.86 0 0 0 16.61 2a4.99 4.99 0 0 0-4.79 6.2A13.87 13.87 0 0 1 1.67 2.92 5.12 5.12 0 0 0 3.2 9.67a4.82 4.82 0 0 1-2.23-.64v.07c0 2.44 1.7 4.48 3.95 4.95a4.84 4.84 0 0 1-2.22.08c.63 2.01 2.45 3.47 4.6 3.51A9.72 9.72 0 0 1 0 19.74 13.68 13.68 0 0 0 7.55 22c9.06 0 14-7.7 14-14.37v-.65c.96-.71 1.79-1.6 2.45-2.61z' />
-  </svg>
-)
-
-const Facebook = ({ size = 24 }) => (
-  <svg
-    xmlns='http://www.w3.org/2000/svg'
-    width={size}
-    height={size}
-    viewBox='0 0 24 24'
-    fill='currentColor'
-  >
-    <path d='M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07' />
-  </svg>
-)
-const Instagram = ({ size = 24 }) => (
-  <svg
-    xmlns='http://www.w3.org/2000/svg'
-    width={size}
-    height={size}
-    viewBox='0 0 24 24'
-    fill='currentColor'
-  >
-    <path d='M16.98 0a6.9 6.9 0 0 1 5.08 1.98A6.94 6.94 0 0 1 24 7.02v9.96c0 2.08-.68 3.87-1.98 5.13A7.14 7.14 0 0 1 16.94 24H7.06a7.06 7.06 0 0 1-5.03-1.89A6.96 6.96 0 0 1 0 16.94V7.02C0 2.8 2.8 0 7.02 0h9.96zm.05 2.23H7.06c-1.45 0-2.7.43-3.53 1.25a4.82 4.82 0 0 0-1.3 3.54v9.92c0 1.5.43 2.7 1.3 3.58a5 5 0 0 0 3.53 1.25h9.88a5 5 0 0 0 3.53-1.25 4.73 4.73 0 0 0 1.4-3.54V7.02a5 5 0 0 0-1.3-3.49 4.82 4.82 0 0 0-3.54-1.3zM12 5.76c3.39 0 6.2 2.8 6.2 6.2a6.2 6.2 0 0 1-12.4 0 6.2 6.2 0 0 1 6.2-6.2zm0 2.22a3.99 3.99 0 0 0-3.97 3.97A3.99 3.99 0 0 0 12 15.92a3.99 3.99 0 0 0 3.97-3.97A3.99 3.99 0 0 0 12 7.98zm6.44-3.77a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z' />
-  </svg>
-)
-
-const Linkedin = ({ size = 24 }) => (
-  <svg
-    xmlns='http://www.w3.org/2000/svg'
-    width={size}
-    height={size}
-    viewBox='0 0 24 24'
-    fill='currentColor'
-  >
-    <path d='M22.23 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0zM7.27 20.1H3.65V9.24h3.62V20.1zM5.47 7.76h-.03c-1.22 0-2-.83-2-1.87 0-1.06.8-1.87 2.05-1.87 1.24 0 2 .8 2.02 1.87 0 1.04-.78 1.87-2.05 1.87zM20.34 20.1h-3.63v-5.8c0-1.45-.52-2.45-1.83-2.45-1 0-1.6.67-1.87 1.32-.1.23-.11.55-.11.88v6.05H9.28s.05-9.82 0-10.84h3.63v1.54a3.6 3.6 0 0 1 3.26-1.8c2.39 0 4.18 1.56 4.18 4.89v6.21z' />
-  </svg>
-)

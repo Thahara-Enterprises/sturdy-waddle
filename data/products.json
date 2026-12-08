@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "slug": "chicken-murtabak",
+    "category_slug": "cooked-food",
+    "category": "Cooked Food",
+    "order_type": "cooked",
+    "name": "Chicken Murtabak",
+    "description": "Freshly made homemade chicken murtabak with a crispy outer layer and juicy spiced chicken filling. Made with love using traditional recipes passed down through generations.",
+    "price": 280,
+    "unit": "per piece",
+    "image_url": "/img/halwa/any-halwa.jpg",
+    "is_available": true,
+    "fulfillment_type": "scheduled",
+    "cooking_preference": true,
+    "pre_order_cutoff_time": "10:00",
+    "stock_count": 50,
+    "weight_grams": null,
+    "tags": [
+      "bestseller",
+      "freshly cooked"
+    ],
+    "ingredients": "Chicken, Egg, Flour, Onion, Spices",
+    "shelf_life": "Best consumed within 24 hours"
+  },
+  {
+    "id": "2",
+    "slug": "pepper-spice-mix",
+    "category_slug": "spices",
+    "category": "Spices",
+    "order_type": "dry",
+    "name": "Pepper Spice Mix",
+    "description": "A bold and aromatic homemade pepper spice blend. Perfect for gravies, marinades, and everyday cooking. No preservatives, no additives — just pure spice.",
+    "price": 150,
+    "unit": "per 100g",
+    "image_url": "/img/pepper-spice.jpg",
+    "is_available": true,
+    "fulfillment_type": "scheduled",
+    "cooking_preference": false,
+    "pre_order_cutoff_time": null,
+    "stock_count": 100,
+    "weight_grams": 100,
+    "tags": [
+      "no preservatives",
+      "homemade"
+    ],
+    "ingredients": "Black Pepper, Red Chilli, Coriander, Cumin, Salt",
+    "shelf_life": "6 months in airtight container"
+  },
+  {
+    "id": "3",
+    "slug": "health-mix-500g",
+    "category_slug": "health-mix",
+    "category": "Health Mix",
+    "order_type": "dry",
+    "name": "Health Mix 500g",
+    "description": "A nutritious blend of roasted grains and millets. Ideal for a filling breakfast or evening drink. Trusted by families across Chennai for wholesome goodness.",
+    "price": 200,
+    "unit": "per 500g",
+    "image_url": "/img/health-mix.jpg",
+    "is_available": true,
+    "fulfillment_type": "scheduled",
+    "cooking_preference": false,
+    "pre_order_cutoff_time": null,
+    "stock_count": 100,
+    "weight_grams": 500,
+    "tags": [
+      "healthy",
+      "no preservatives"
+    ],
+    "ingredients": "Ragi, Wheat, Oats, Dry Fruits, Millets",
+    "shelf_life": "3 months in airtight container"
+  }
+]

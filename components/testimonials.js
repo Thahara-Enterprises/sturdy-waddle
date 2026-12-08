@@ -1,65 +1,145 @@
 import React from 'react';
+import Link from 'next/link';
 import Container from './container';
 
-const Testimonials = () => {
+const CUSTOMER_REVIEWS = [
+  {
+    name: 'Shahul Hameed',
+    location: 'Indira Nagar',
+    initials: 'SH',
+    dishTag: 'Mutton Gravy',
+    accent: 'coral',
+    before: 'Mutton gravy was',
+    highlight: 'very delicious',
+    after:
+      'with all the spices mixed to perfection—especially the subtle touch of potato that gave it an authentic South Tamil Nadu taste.',
+  },
+  {
+    name: 'Aysha Maryam',
+    location: 'Mandaveli',
+    initials: 'AM',
+    dishTag: 'Mandi',
+    accent: 'sage',
+    before: '',
+    highlight: 'Loved the mandi',
+    after: '—very flavorful, comforting, and aromatic.',
+  },
+  {
+    name: 'Alimuddin',
+    location: 'Royapettah',
+    initials: 'A',
+    dishTag: 'White Biriyani',
+    accent: 'coral',
+    before: 'Maa Shaa Allah,',
+    highlight: 'white biriyani',
+    after: 'was truly delicious with rich homemade warmth.',
+  },
+];
+
+function Mark({ children, accent = 'coral' }) {
+  const styles =
+    accent === 'sage'
+      ? 'bg-sagegreen/25 text-charcoal'
+      : 'bg-blushtint text-darkcoral';
+
   return (
-    <Container>
-      <div className="grid gap-10 lg:grid-cols-2 xl:grid-cols-3">
-        <div className="lg:col-span-2 xl:col-auto">
-          <div className="flex flex-col justify-between w-full h-full bg-gray-100 px-14 rounded-2xl py-14 dark:bg-trueGray-800">
-            <p className="text-base leading-normal text-secondary">
-              Mutton gravy was <Mark>very Delicious </Mark> with all the spices mixed with perfection, especially the minor touch of Potato in the gravy gave it an authentic South Tamil nadu taste.
-            </p>
-
-            <Avatar name="Shahul Hameed" title="Indira Nagar" />
-          </div>
-        </div>
-        <div className="">
-          <div className="flex flex-col justify-between w-full h-full bg-gray-100 px-14 rounded-2xl py-14 dark:bg-trueGray-800">
-            <p className="text-base leading-normal text-secondary">
-               <Mark>Loved</Mark> the mandi. It was very Flavorful and Aromatic.
-            </p>
-
-            <Avatar name="Aysha Maryam" title="Mandaveli" />
-          </div>
-        </div>
-        <div className="">
-          <div className="flex flex-col justify-between w-full h-full bg-gray-100 px-14 rounded-2xl py-14 dark:bg-trueGray-800">
-            <p className="text-base leading-normal text-secondary">
-              Maa Shaa Allah <Mark>White biriyani</Mark> was very delicious.
-            </p>
-
-            <Avatar name="Alimuddin" title="Royapettah" />
-          </div>
-        </div>
-      </div>
-    </Container>
+    <mark className={`rounded-md px-2 py-0.5 font-semibold ${styles}`}>
+      {children}
+    </mark>
   );
-};
+}
 
-function Avatar(props) {
+function Avatar({ name, location, initials, accent = 'coral' }) {
+  const badgeStyle =
+    accent === 'sage'
+      ? 'bg-sagegreen/25 text-charcoal border-sagegreen/40'
+      : 'bg-blushtint text-darkcoral border-darkcoral/25';
+
   return (
-    <div className="flex items-center mt-8 space-x-3">
-      <div className="flex-shrink-0 overflow-hidden rounded-full ">
-        <div className="h-12 w-12 rounded-full bg-accent"></div>
+    <div className="mt-6 flex items-center gap-3.5 border-t border-blushtint pt-4">
+      <div
+        aria-hidden="true"
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-sm font-extrabold ${badgeStyle}`}
+      >
+        {initials}
       </div>
       <div>
-        <div className="text-lg font-medium text-accent">{props.name}</div>
-        <div className="text-black">{props.title}</div>
+        <div className="text-sm font-bold text-charcoal sm:text-base">
+          {name}
+        </div>
+        <div className="text-xs font-medium text-forestgreen">{location}</div>
       </div>
     </div>
   );
 }
 
-function Mark(props) {
+export default function Testimonials() {
   return (
-    <>
-      {' '}
-      <mark className="text-indigo-800 bg-indigo-100 rounded-md ring-indigo-100 ring-4 dark:ring-indigo-900 dark:bg-indigo-900 dark:text-indigo-200">
-        {props.children}
-      </mark>{' '}
-    </>
+    <Container>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {CUSTOMER_REVIEWS.map((review) => {
+          const isSage = review.accent === 'sage';
+          return (
+            <article
+              key={review.name}
+              className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-7 ${isSage
+                  ? 'border-sagegreen/35 bg-white'
+                  : 'border-blushtint bg-white'
+                }`}
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl leading-none font-serif text-decorativecoral"
+                  >
+                    &ldquo;
+                  </span>
+                  <span
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold ${isSage
+                        ? 'bg-sagegreen/25 text-charcoal'
+                        : 'bg-blushtint text-darkcoral'
+                      }`}
+                  >
+                    {review.dishTag}
+                  </span>
+                </div>
+
+                <p className="text-sm leading-relaxed text-charcoal sm:text-base">
+                  {review.before ? `${review.before} ` : ''}
+                  <Mark accent={review.accent}>{review.highlight}</Mark>
+                  {review.after ? ` ${review.after}` : ''}
+                </p>
+              </div>
+
+              <Avatar
+                name={review.name}
+                location={review.location}
+                initials={review.initials}
+                accent={review.accent}
+              />
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mt-8 text-center text-xs text-forestgreen sm:text-sm">
+        Want to taste today&apos;s freshly cooked specials? Check{' '}
+        <Link
+          href="/todays-menu-update"
+          className="font-bold text-darkcoral underline hover:text-decorativecoral"
+        >
+          Today&apos;s Hot Meal
+        </Link>{' '}
+        or explore{' '}
+        <Link
+          href="/meal-subscription"
+          className="font-bold text-darkcoral underline hover:text-decorativecoral"
+        >
+          Meal Subscription
+        </Link>
+        .
+      </div>
+    </Container>
   );
 }
-
-export default Testimonials;
