@@ -528,43 +528,7 @@ export default function MealSubscriptionPage() {
                         are 10:00 AM for lunch and 6:00 PM for dinner.
                     </p>
 
-                    {/* Dietary Filter Pills */}
-                    <div
-                        role="group"
-                        aria-label="Filter meals by dietary preference"
-                        className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-blushtint bg-white p-1.5 shadow-xs"
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setDietFilter('all')}
-                            className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'all'
-                                ? 'bg-darkcoral text-warmcream'
-                                : 'text-charcoal hover:bg-blushtint/60'
-                                }`}
-                        >
-                            All Menus
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setDietFilter('non-veg')}
-                            className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'non-veg'
-                                ? 'bg-darkcoral text-warmcream'
-                                : 'text-charcoal hover:bg-blushtint/60'
-                                }`}
-                        >
-                            Non-Veg &amp; Seafood
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setDietFilter('veg')}
-                            className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'veg'
-                                ? 'bg-sagegreen text-charcoal'
-                                : 'text-charcoal hover:bg-sagegreen/20'
-                                }`}
-                        >
-                            Veg Under ₹150
-                        </button>
-                    </div>
+
                 </header>
 
                 {/* Day-Wise Selector & Rotating Menu Board */}
@@ -585,6 +549,7 @@ export default function MealSubscriptionPage() {
                             Showing {activeDay.fullLabel}
                         </p>
                     </div>
+
 
                     {/* Horizontal Day Tabs */}
                     <div
@@ -696,7 +661,43 @@ export default function MealSubscriptionPage() {
                                 </button>
                             </div>
                         )}
-
+                        {/* Dietary Filter Pills */}
+                        <div
+                            role="group"
+                            aria-label="Filter meals by dietary preference"
+                            className="my-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-blushtint bg-white p-1.5 shadow-xs"
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setDietFilter('all')}
+                                className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'all'
+                                    ? 'bg-darkcoral text-warmcream'
+                                    : 'text-charcoal hover:bg-blushtint/60'
+                                    }`}
+                            >
+                                All Menus
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setDietFilter('non-veg')}
+                                className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'non-veg'
+                                    ? 'bg-darkcoral text-warmcream'
+                                    : 'text-charcoal hover:bg-blushtint/60'
+                                    }`}
+                            >
+                                Non-Veg &amp; Seafood
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setDietFilter('veg')}
+                                className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${dietFilter === 'veg'
+                                    ? 'bg-sagegreen text-charcoal'
+                                    : 'text-charcoal hover:bg-sagegreen/20'
+                                    }`}
+                            >
+                                Veg Under ₹150
+                            </button>
+                        </div>
                         {/* Lunch & Dinner Slots for Selected Day */}
                         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                             <MealSlotBlock
