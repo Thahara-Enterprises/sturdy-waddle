@@ -116,6 +116,16 @@ export default function Bene() {
           dots: true,
         },
       },
+      {
+        breakpoint: 320,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          autoplaySpeed: 3200,
+          dots: true,
+        },
+      }
     ],
   };
 
@@ -128,7 +138,7 @@ export default function Bene() {
             return (
               <div key={item.title} className="h-full px-2 py-2">
                 <article
-                  className={`flex h-full min-h-[290px] flex-col items-center rounded-2xl border p-5 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${isSage
+                  className={`flex h-full min-h-72.5 flex-col items-center rounded-2xl border p-5 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${isSage
                     ? 'border-sagegreen/35 bg-white'
                     : 'border-blushtint bg-blushtint/45'
                     }`}
